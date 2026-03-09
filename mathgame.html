@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ultimate Math Monster</title>
+
+<style>
+body{
+text-align:center;
+font-family:sans-serif;
+background:#101010;
+color:white;
+}
+
+input{
+padding:8px;
+font-size:18px;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+margin:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>⚔ Ultimate Math Monster ⚔</h1>
+
+<p>⭐ คะแนน: <span id="score">0</span></p>
+<p>🧭 Level: <span id="level">1</span></p>
+<p>⏱ เวลา: <span id="time">120</span></p>
+
+<p>❤️ ผู้เล่น: <span id="playerHP">10</span></p>
+<p>👾 มอนสเตอร์: <span id="monsterHP">6</span></p>
+
+<h2 id="question"></h2>
+
+<input type="number" id="answer">
+<br>
+
+<button onclick="attack()">โจมตี</button>
+
+<p id="result"></p>
+
+<script>
+
+let score=0
+let level=1
+let time=120
+
+let playerHP=10
+let monsterHP=6
+
+let correctAnswer
+let explanation
+
+function newQuestion(){
+
+let type=Math.floor(Math.random()*8)
+
+
+// LOG
+
+if(type==0){
+
+correctAnswer=4
+explanation="log₂(16)=4 เพราะ 2⁴=16"
+
+document.getElementById("question").innerHTML=
+"log₂(16)=?"
+
+}
+
+else if(type==1){
+
+correctAnswer=-3
+explanation="log₂(1/8)=-3 เพราะ 2⁻³=1/8"
+
+document.getElementById("question").innerHTML=
+"log₂(1/8)=?"
+
+}
+
+
+// FUNCTION
+
+else if(type==2){
+
+let x=Math.floor(Math.random()*4)+1
+
+correctAnswer=x*x+2*x
+
+explanation=
+"f(x)=x²+2x เมื่อ x="+x+" → "+x+"²+2("+x+")="+correctAnswer
+
+document.getElementById("question").innerHTML=
+"f(x)=x²+2x , x="+x+" , f(x)=?"
+
+}
+
+else if(type==3){
+
+let x=Math.floor(Math.random()*3)+1
+
+correctAnswer=(2*x+1)*(2*x+1)
+
+explanation=
+"f(x)=2x+1 → "+(2*x+1)+" และ g(x)=x² → ("+(2*x+1)+")²="+correctAnswer
+
+document.getElementById("question").innerHTML=
+"f(x)=2x+1 , g(x)=x² , x="+x+" , g(f(x))=?"
+
+}
+
+
+// PROBABILITY
+
+else if(type==4){
+
+correctAnswer=0.5
+explanation="โยนเหรียญ 1 ครั้ง โอกาสออกหัว = 1/2 = 0.5"
+
+document.getElementById("question").innerHTML=
+"โยนเหรียญ 1 ครั้ง P(หัว)=?"
+
+}
+
+else if(type==5){
+
+correctAnswer=1/6
+explanation="ลูกเต๋ามี 6 หน้า โอกาสออกเลข 1 = 1/6 ≈ 0.1667"
+
+document.getElementById("question").innerHTML=
+"ทอยลูกเต๋า 1 ลูก P(ได้เลข1)=?"
+
+}
+
+else if(type==6){
+
+correctAnswer=0.25
+explanation="โยนเหรียญ 2 ครั้ง โอกาส HH = 1/4 = 0.25"
+
+document.getElementById("question").innerHTML=
+"โยนเหรียญ2ครั้ง P(HH)=?"
+
+}
+
+else{
+
+correctAnswer=0.3333
+explanation="ลูกบอล 3 สี โอกาสหยิบสีใดสีหนึ่ง = 1/3 ≈ 0.3333"
+
+document.getElementById("question").innerHTML=
+"กล่องมีลูกบอล3สี หยิบ1ลูก P(ได้สีแดง)=?"
+
+}
+
+}
+
+function attack(){
+
+let ans=Number(document.getElementById("answer").value)
+
+if(Math.abs(ans-correctAnswer)<0.01){
+
+monsterHP--
+score+=40
+
+document.getElementById("result").innerHTML="โจมตีสำเร็จ ✔"
+
+}else{
+
+playerHP--
+
+document.getElementById("result").innerHTML=
+"โจมตีพลาด ❌ <br>เฉลย: "+explanation
+
+}
+
+document.getElementById("playerHP").innerHTML=playerHP
+document.getElementById("monsterHP").innerHTML=monsterHP
+document.getElementById("score").innerHTML=score
+
+checkLevel()
+
+newQuestion()
+
+}
+
+function checkLevel(){
+
+if(monsterHP<=0){
+
+level++
+
+if(level>10){
+
+alert("คุณชนะเกม!")
+location.reload()
+return
+
+}
+
+monsterHP=6+level
+
+document.getElementById("level").innerHTML=level
+document.getElementById("monsterHP").innerHTML=monsterHP
+
+alert("Level "+level+" มอนสเตอร์ใหม่!")
+
+}
+
+}
+
+function startTimer(){
+
+setInterval(function(){
+
+time--
+
+document.getElementById("time").innerHTML=time
+
+if(time<=0){
+
+alert("หมดเวลา เกมจบ")
+location.reload()
+
+}
+
+},1000)
+
+}
+
+newQuestion()
+startTimer()
+
+</script>
+
+</body>
+</html>
